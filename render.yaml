@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hybrid-search-engine
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX_NAME
+        value: hybrid-search-lab
+      - key: PINECONE_DIMENSION
+        value: 768
+      - key: GOOGLE_API_KEY
+        sync: false
